@@ -1,35 +1,41 @@
 /**
  * FlexiFret Styles
- * Guitar styling adapted from fretflex
+ * High-end music production aesthetic (Ableton/Logic Pro inspired)
  */
 
-@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
-    /* App Colors */
-    --bg-primary: #353535;
-    --bg-secondary: #282828;
-    --text-primary: #eaeaea;
-    --text-secondary: #a0a0a0;
-    --accent-primary: #7b2cbf;
-    --accent-secondary: #9d4edd;
+    /* App Colors - Deep & Dark */
+    --bg-primary: #121212;
+    --bg-secondary: rgba(255, 255, 255, 0.05);
+    --bg-glass: rgba(30, 30, 30, 0.8);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --border-subtle: rgba(255, 255, 255, 0.1);
 
-    /* Note Colors */
-    --root-note: #e91e8c;
-    --scale-note: #7b2cbf;
-    --note-other: #555;
+    /* Neon Note Colors */
+    --root-note: #ff2d92;
+    --root-glow: rgba(255, 45, 146, 0.6);
+    --scale-note: #a855f7;
+    --scale-glow: rgba(168, 85, 247, 0.5);
+    --note-other: rgba(255, 255, 255, 0.15);
+    --note-other-active: rgba(255, 255, 255, 0.4);
+
+    /* Fret Colors */
+    --fret-silver: linear-gradient(to right, #333, #666, #999, #666, #333);
+    --fret-glow: rgba(255, 255, 255, 0.1);
 
     /* Fretboard Layout */
     --fretboard-height: 300;
     --number-of-strings: 6;
     --number-of-frets: 13;
-    --string-height: 10;
+    --string-height: 6;
     --half-string-height: calc(var(--string-height) / 2);
     --string-top-position: calc(var(--fretboard-height) / var(--number-of-strings) / 2 - var(--half-string-height));
 
-    /* Note dot visibility (controlled via JS) */
+    /* Note dot visibility */
     --noteDotOpacity: 0;
-    --noteColour: var(--note-default);
 }
 
 * {
@@ -39,7 +45,7 @@
 }
 
 body {
-    font-family: Lato, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     min-height: 100vh;
@@ -47,9 +53,9 @@ body {
 
 /* App Layout */
 .app-container {
-    max-width: 1400px;
+    max-width: 1600px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 30px;
 }
 
 .header {
@@ -58,80 +64,103 @@ body {
 }
 
 .header h1 {
-    font-size: 2.5rem;
-    color: var(--accent-secondary);
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #fff 0%, #a855f7 50%, #ff2d92 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: 5px;
 }
 
 .subtitle {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
 }
 
-/* Controls */
+/* Glassmorphism Controls Panel */
 .controls {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px;
     justify-content: center;
     margin-bottom: 30px;
-    padding: 20px;
-    background: var(--bg-secondary);
-    border-radius: 10px;
-    border-bottom: 1px solid #444;
+    padding: 25px 30px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .control-group {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 8px;
 }
 
 .control-group label {
-    font-size: 0.85rem;
+    font-size: 0.7rem;
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-right: 10px;
+    letter-spacing: 0.15em;
+    font-weight: 500;
 }
 
 .control-group select {
-    padding: 8px 12px;
-    font-size: 1rem;
-    background: var(--bg-primary);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.05);
     color: var(--text-primary);
-    border: 1px solid #444;
-    border-radius: 5px;
-    min-width: 150px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    min-width: 160px;
     cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-group select:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .control-group select:focus {
     outline: none;
-    border-color: var(--accent-primary);
+    border-color: var(--scale-note);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
 }
 
 .control-buttons .button-pair {
     display: flex;
-    gap: 5px;
+    gap: 6px;
 }
 
 .control-buttons button {
-    width: 36px;
-    height: 36px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    background: var(--bg-primary);
+    width: 38px;
+    height: 38px;
+    font-size: 1.3rem;
+    font-weight: 300;
+    background: rgba(255, 255, 255, 0.05);
     color: var(--text-primary);
-    border: 1px solid #444;
-    border-radius: 5px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .control-buttons button:hover {
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    background: var(--scale-note);
+    border-color: var(--scale-note);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
 }
 
 .control-buttons button:active {
@@ -142,21 +171,26 @@ body {
 .fretboard-container {
     overflow-x: auto;
     overflow-y: visible;
-    padding: 20px 0 40px 0; /* Extra bottom padding for fret numbers */
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+    padding: 30px 0 50px 0;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Fretboard - fretflex style */
+/* Fretboard - Dark Ebony Style */
 .fretboard {
     display: flex;
     flex-direction: column;
-    background: #be975b url('./static/images/wood-pattern.png');
-    min-width: max-content; /* Ensure fretboard doesn't compress */
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%);
+    min-width: max-content;
     height: calc(var(--fretboard-height) * 1px);
-    border-radius: 5px;
+    border-radius: 8px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* String - fretflex style */
+/* String - Silver Wire Style */
 .string {
     width: 100%;
     height: 100%;
@@ -168,108 +202,152 @@ body {
     content: '';
     width: 100%;
     height: calc(var(--string-height) * 1px);
-    background: linear-gradient(#eee, #999);
-    box-shadow: 76px 3px 10px #806233;
+    background: linear-gradient(180deg, #888 0%, #ccc 40%, #fff 50%, #ccc 60%, #888 100%);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 8px rgba(255, 255, 255, 0.1);
     z-index: 1;
     position: absolute;
     top: calc(var(--string-top-position) * 1px);
 }
 
-/* Note Fret - fretflex style */
+/* Note Fret - Glowing Silver Frets */
 .note-fret {
     display: flex;
     flex: 1;
-    border-right: 10px solid;
-    border-image: linear-gradient(to right, #777, #bbb, #777) 1 100%;
+    border-right: 3px solid;
+    border-image: var(--fret-silver) 1 100%;
     justify-content: center;
     align-items: center;
     position: relative;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
-/* Nut (first fret) - fretflex style */
+.note-fret::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(90deg, transparent, var(--fret-glow), transparent);
+    pointer-events: none;
+}
+
+/* Nut (first fret) - Bone/Ivory Style */
 .note-fret:first-child {
-    background: #161717;
-    min-width: 76px;
-    border-right: 12px solid;
+    background: linear-gradient(90deg, #1a1a1a 0%, #252525 100%);
+    min-width: 80px;
+    border-right: 5px solid;
     flex-grow: 0;
     flex-shrink: 0;
-    border-image: linear-gradient(to left, #bbb, #fff, #bbb) 1 100%;
+    border-image: linear-gradient(to bottom, #ddd, #fff, #ddd) 1 100%;
+    box-shadow: inset -10px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Hide the span-based note-name */
+.note-name {
+    display: none;
+}
+
+/* LED Note Dots */
+.note-fret::before {
+    content: attr(data-note);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    line-height: 32px;
+    text-align: center;
+    background: var(--note-other);
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: var(--noteDotOpacity);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.15s ease;
 }
 
 /* Always show open string notes */
 .note-fret.open-string::before {
     opacity: 1;
-    background: var(--note-other);
+    background: var(--note-other-active);
 }
 
-/* Hide the span-based note-name, use ::before instead */
-.note-name {
-    display: none;
+/* Hover state - pulse animation */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
 }
 
-/* Note dot display - fretflex style using data attribute */
-.note-fret::before {
-    content: attr(data-note);
-    width: 33px;
-    height: 33px;
-    border-radius: 50%;
-    line-height: 33px;
-    text-align: center;
-    background: var(--noteColour);
-    z-index: 2;
-    color: #eee;
-    opacity: var(--noteDotOpacity);
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-/* Show note on hover - gray for out of scale notes */
 .note-fret:hover::before {
-    opacity: 0.8;
-    background: var(--note-other);
+    opacity: 1;
+    background: var(--note-other-active);
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
-/* Keep scale/root colors on hover */
-.note-fret.in-scale:hover::before {
-    background: var(--scale-note);
-}
-
-.note-fret.root-note:hover::before {
-    background: var(--root-note);
-}
-
-/* Scale highlighting - override with classes */
+/* Scale note - Purple LED glow */
 .note-fret.in-scale::before {
     background: var(--scale-note);
     opacity: 1;
+    box-shadow:
+        0 0 10px var(--scale-glow),
+        0 0 20px var(--scale-glow),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
 }
 
+.note-fret.in-scale:hover::before {
+    background: var(--scale-note);
+    box-shadow:
+        0 0 15px var(--scale-glow),
+        0 0 30px var(--scale-glow),
+        0 0 45px var(--scale-glow),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Root note - Pink LED glow with bloom */
 .note-fret.root-note::before {
     background: var(--root-note);
     opacity: 1;
     transform: scale(1.1);
+    box-shadow:
+        0 0 15px var(--root-glow),
+        0 0 30px var(--root-glow),
+        0 0 45px rgba(255, 45, 146, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.4);
 }
 
-/* Fret markers - using DOM elements to avoid ::before conflict */
+.note-fret.root-note:hover::before {
+    background: var(--root-note);
+    box-shadow:
+        0 0 20px var(--root-glow),
+        0 0 40px var(--root-glow),
+        0 0 60px var(--root-glow),
+        0 0 80px rgba(255, 45, 146, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Fret markers - Subtle LED dots */
 .fret-marker {
     position: absolute;
-    height: 16px;
-    width: 16px;
+    height: 12px;
+    width: 12px;
     border-radius: 50%;
-    background: #806233;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.1),
+        0 0 10px rgba(255, 255, 255, 0.05);
     left: 50%;
     transform: translateX(-50%);
     z-index: 0;
 }
 
-/* Single marker - centered vertically in fretboard */
 .fret-marker.single {
     top: calc(var(--fretboard-height) / 2 * 1px);
     transform: translate(-50%, -50%);
 }
 
-/* Double markers - at 25% and 75% of fretboard height */
 .fret-marker.double-top {
     top: calc(var(--fretboard-height) * 0.25 * 1px);
     transform: translate(-50%, -50%);
@@ -283,86 +361,93 @@ body {
 /* Fret numbers */
 .fret-number {
     position: absolute;
-    bottom: -25px;
+    bottom: -28px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 400;
     color: var(--text-secondary);
     z-index: 10;
 }
 
-/* Fretboard Legend */
+/* Glassmorphism Legend */
 .fretboard-legend {
     display: flex;
     justify-content: center;
-    gap: 30px;
-    padding: 15px 20px;
-    background: var(--bg-secondary);
-    border-radius: 10px;
-    margin-top: 20px;
+    gap: 40px;
+    padding: 20px 30px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    margin-top: 25px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 }
 
 .legend-dot {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     display: inline-block;
 }
 
 .legend-dot.root {
     background: var(--root-note);
+    box-shadow: 0 0 10px var(--root-glow), 0 0 20px var(--root-glow);
 }
 
 .legend-dot.scale {
     background: var(--scale-note);
+    box-shadow: 0 0 10px var(--scale-glow), 0 0 20px var(--scale-glow);
 }
 
 .legend-dot.other {
-    background: var(--note-other);
+    background: var(--note-other-active);
 }
 
 .legend-label {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.1em;
+    font-weight: 400;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
     .app-container {
-        padding: 10px;
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+        letter-spacing: 0.2em;
     }
 
     .controls {
         flex-direction: column;
         align-items: stretch;
-        gap: 10px;
-        padding: 15px;
+        gap: 12px;
+        padding: 20px;
     }
 
     .control-group select {
         width: 100%;
     }
 
-    .header h1 {
-        font-size: 1.8rem;
-    }
-
     .fretboard-legend {
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
         align-items: flex-start;
+        padding: 15px 20px;
     }
 
-    /* Ensure frets have minimum width on mobile */
     .note-fret {
         min-width: 45px;
     }
@@ -371,28 +456,24 @@ body {
         min-width: 60px;
     }
 
-    /* Smaller note dots on mobile */
     .note-fret::before {
-        width: 28px;
-        height: 28px;
-        line-height: 28px;
-        font-size: 0.65rem;
+        width: 26px;
+        height: 26px;
+        line-height: 26px;
+        font-size: 0.6rem;
     }
 
-    /* Smaller fret markers on mobile */
     .fret-marker {
-        height: 12px;
-        width: 12px;
+        height: 10px;
+        width: 10px;
     }
 
-    /* Smaller fret numbers on mobile */
     .fret-number {
-        font-size: 0.65rem;
-        bottom: -20px;
+        font-size: 0.6rem;
+        bottom: -22px;
     }
 
-    /* Adjust string height calculation for mobile */
     :root {
-        --string-height: 8;
+        --string-height: 5;
     }
 }
