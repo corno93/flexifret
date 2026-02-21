@@ -141,7 +141,9 @@ body {
 /* Fretboard Container */
 .fretboard-container {
     overflow-x: auto;
+    overflow-y: visible;
     padding: 20px 0 40px 0; /* Extra bottom padding for fret numbers */
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
 }
 
 /* Fretboard - fretflex style */
@@ -149,7 +151,7 @@ body {
     display: flex;
     flex-direction: column;
     background: #be975b url('./static/images/wood-pattern.png');
-    width: 100%;
+    min-width: max-content; /* Ensure fretboard doesn't compress */
     height: calc(var(--fretboard-height) * 1px);
     border-radius: 5px;
 }
@@ -335,13 +337,15 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
-    :root {
-        --fretboard-height: 220;
+    .app-container {
+        padding: 10px;
     }
 
     .controls {
         flex-direction: column;
         align-items: stretch;
+        gap: 10px;
+        padding: 15px;
     }
 
     .control-group select {
@@ -356,5 +360,39 @@ body {
         flex-direction: column;
         gap: 10px;
         align-items: flex-start;
+    }
+
+    /* Ensure frets have minimum width on mobile */
+    .note-fret {
+        min-width: 45px;
+    }
+
+    .note-fret:first-child {
+        min-width: 60px;
+    }
+
+    /* Smaller note dots on mobile */
+    .note-fret::before {
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        font-size: 0.65rem;
+    }
+
+    /* Smaller fret markers on mobile */
+    .fret-marker {
+        height: 12px;
+        width: 12px;
+    }
+
+    /* Smaller fret numbers on mobile */
+    .fret-number {
+        font-size: 0.65rem;
+        bottom: -20px;
+    }
+
+    /* Adjust string height calculation for mobile */
+    :root {
+        --string-height: 8;
     }
 }
