@@ -15,9 +15,9 @@
     --accent-secondary: #9d4edd;
 
     /* Note Colors */
-    --root-note: #e63946;
+    --root-note: #e91e8c;
     --scale-note: #7b2cbf;
-    --note-default: teal;
+    --note-other: #555;
 
     /* Fretboard Layout */
     --fretboard-height: 300;
@@ -198,7 +198,7 @@ body {
 /* Always show open string notes */
 .note-fret.open-string::before {
     opacity: 1;
-    background: #555;
+    background: var(--note-other);
 }
 
 /* Hide the span-based note-name, use ::before instead */
@@ -222,9 +222,19 @@ body {
     font-weight: 600;
 }
 
-/* Show note on hover */
+/* Show note on hover - gray for out of scale notes */
 .note-fret:hover::before {
-    opacity: 0.5;
+    opacity: 0.8;
+    background: var(--note-other);
+}
+
+/* Keep scale/root colors on hover */
+.note-fret.in-scale:hover::before {
+    background: var(--scale-note);
+}
+
+.note-fret.root-note:hover::before {
+    background: var(--root-note);
 }
 
 /* Scale highlighting - override with classes */
@@ -280,6 +290,49 @@ body {
     z-index: 10;
 }
 
+/* Fretboard Legend */
+.fretboard-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 20px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.root {
+    background: var(--root-note);
+}
+
+.legend-dot.scale {
+    background: var(--scale-note);
+}
+
+.legend-dot.other {
+    background: var(--note-other);
+}
+
+.legend-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     :root {
@@ -297,5 +350,11 @@ body {
 
     .header h1 {
         font-size: 1.8rem;
+    }
+
+    .fretboard-legend {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
     }
 }
