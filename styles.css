@@ -195,6 +195,12 @@ body {
     border-image: linear-gradient(to left, #bbb, #fff, #bbb) 1 100%;
 }
 
+/* Always show open string notes */
+.note-fret.open-string::before {
+    opacity: 1;
+    background: #555;
+}
+
 /* Hide the span-based note-name, use ::before instead */
 .note-name {
     display: none;

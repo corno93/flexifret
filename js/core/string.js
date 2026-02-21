@@ -55,6 +55,11 @@ export class GuitarString {
         fret.dataset.fullNote = note;
         fret.dataset.fret = fretIndex;
 
+        // Mark fret 0 (open string) to always show the note
+        if (fretIndex === 0) {
+            fret.classList.add('open-string');
+        }
+
         return fret;
     }
 
