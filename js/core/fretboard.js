@@ -41,10 +41,16 @@ export class Fretboard {
         this.container.innerHTML = '';
         this.strings = [];
 
-        // Set CSS variable for grid layout
+        // Set CSS variables for layout
         const root = document.documentElement;
-        root.style.setProperty('--number-of-strings', this.tuning.notes.length);
+        const stringCount = this.tuning.notes.length;
+        root.style.setProperty('--number-of-strings', stringCount);
         root.style.setProperty('--number-of-frets', this.fretCount + 1);
+
+        // Dynamically adjust fretboard height based on string count
+        // Base height of 50px per string, minimum 300px
+        const fretboardHeight = Math.max(300, stringCount * 50);
+        root.style.setProperty('--fretboard-height', fretboardHeight);
 
         // Create strings (reversed so low E is at bottom visually)
         const reversedNotes = [...this.tuning.notes].reverse();
