@@ -120,31 +120,43 @@ export class Fretboard {
      * Add fret marker indicators and fret numbers
      */
     _addFretMarkers() {
-        // Add markers to the last string's frets (bottom of fretboard visually)
         if (this.strings.length === 0) return;
 
-        const lastString = this.strings[this.strings.length - 1];
+        // Use the first string for markers (top visually, markers positioned absolutely)
+        const firstString = this.strings[0];
 
         for (let fretNum = 1; fretNum <= this.fretCount; fretNum++) {
-            const fret = lastString.frets[fretNum];
+            const fret = firstString.frets[fretNum];
             if (!fret) continue;
 
-            // Check for single fret marks
+            // Check for single fret marks - add a marker element
             if (this._isInPattern(fretNum, BASE_SINGLE_MARKS)) {
-                fret.classList.add('single-fretmark');
+                const marker = document.createElement('div');
+                marker.classList.add('fret-marker', 'single');
+                fret.appendChild(marker);
             }
 
-            // Check for double fret marks
+            // Check for double fret marks - add two marker elements
             if (this._isInPattern(fretNum, BASE_DOUBLE_MARKS)) {
-                fret.classList.add('double-fretmark');
+                const markerTop = document.createElement('div');
+                markerTop.classList.add('fret-marker', 'double-top');
+                fret.appendChild(markerTop);
+
+                const markerBottom = document.createElement('div');
+                markerBottom.classList.add('fret-marker', 'double-bottom');
+                fret.appendChild(markerBottom);
             }
 
-            // Add fret number for numbered positions
+            // Add fret number for numbered positions (on last string for bottom display)
             if (this._isInPattern(fretNum, BASE_NUMBERED_FRETS)) {
-                const fretNumber = document.createElement('span');
-                fretNumber.classList.add('fret-number');
-                fretNumber.textContent = fretNum;
-                fret.appendChild(fretNumber);
+                const lastString = this.strings[this.strings.length - 1];
+                const lastFret = lastString.frets[fretNum];
+                if (lastFret) {
+                    const fretNumber = document.createElement('span');
+                    fretNumber.classList.add('fret-number');
+                    fretNumber.textContent = fretNum;
+                    lastFret.appendChild(fretNumber);
+                }
             }
         }
     }

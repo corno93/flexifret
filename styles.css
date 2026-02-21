@@ -239,31 +239,33 @@ body {
     transform: scale(1.1);
 }
 
-/* Fret markers - fretflex style */
-.single-fretmark::after,
-.double-fretmark::before,
-.double-fretmark::after {
-    content: '';
+/* Fret markers - using DOM elements to avoid ::before conflict */
+.fret-marker {
     position: absolute;
-    height: 20px;
-    width: 20px;
+    height: 16px;
+    width: 16px;
     border-radius: 50%;
     background: #806233;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
 }
 
-.single-fretmark::after {
+/* Single marker - centered vertically in fretboard */
+.fret-marker.single {
     top: calc(var(--fretboard-height) / 2 * 1px);
-    transform: translate(0, -50%);
+    transform: translate(-50%, -50%);
 }
 
-.double-fretmark::before {
-    transform: translate(-140%, -50%);
+/* Double markers - at 25% and 75% of fretboard height */
+.fret-marker.double-top {
     top: calc(var(--fretboard-height) * 0.25 * 1px);
+    transform: translate(-50%, -50%);
 }
 
-.double-fretmark::after {
-    transform: translate(-140%, -50%);
+.fret-marker.double-bottom {
     top: calc(var(--fretboard-height) * 0.75 * 1px);
+    transform: translate(-50%, -50%);
 }
 
 /* Fret numbers */
