@@ -49,14 +49,11 @@ export class GuitarString {
     _createFret(note, fretIndex) {
         const fret = document.createElement('div');
         fret.classList.add('note-fret');
-        fret.dataset.note = note;
+        // Store note without octave for cleaner display via CSS ::before
+        fret.dataset.note = note.replace(/\d+$/, '');
+        // Store full note with octave for calculations
+        fret.dataset.fullNote = note;
         fret.dataset.fret = fretIndex;
-
-        // Create note display element
-        const noteDisplay = document.createElement('span');
-        noteDisplay.classList.add('note-name');
-        noteDisplay.textContent = note.replace(/\d+$/, ''); // Strip octave for display
-        fret.appendChild(noteDisplay);
 
         return fret;
     }
@@ -70,11 +67,8 @@ export class GuitarString {
         const notes = getStringNotes(newOpenNote, this.fretCount);
 
         this.frets.forEach((fret, idx) => {
-            fret.dataset.note = notes[idx];
-            const noteDisplay = fret.querySelector('.note-name');
-            if (noteDisplay) {
-                noteDisplay.textContent = notes[idx].replace(/\d+$/, '');
-            }
+            fret.dataset.note = notes[idx].replace(/\d+$/, '');
+            fret.dataset.fullNote = notes[idx];
         });
     }
 
@@ -103,11 +97,11 @@ export class GuitarString {
     }
 
     /**
-     * Get the note at a specific fret
+     * Get the note at a specific fret (with octave for calculations)
      * @param {number} fretIndex - Fret number
-     * @returns {string} - Note at that fret
+     * @returns {string} - Note at that fret with octave
      */
     getNoteAt(fretIndex) {
-        return this.frets[fretIndex]?.dataset.note;
+        return this.frets[fretIndex]?.dataset.fullNote;
     }
 }

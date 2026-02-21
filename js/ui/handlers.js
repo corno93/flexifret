@@ -50,24 +50,11 @@ export function setupEventHandlers(fretboard, selectors) {
         });
     }
 
-    // Fretboard hover interactions
-    fretboard.container.addEventListener('mouseover', (e) => {
-        if (e.target.classList.contains('note-fret')) {
-            e.target.classList.add('hovered');
-        }
-    });
-
-    fretboard.container.addEventListener('mouseout', (e) => {
-        if (e.target.classList.contains('note-fret')) {
-            e.target.classList.remove('hovered');
-        }
-    });
-
-    // Click to show note info
+    // Click to show note info (hover is handled by CSS)
     fretboard.container.addEventListener('click', (e) => {
         const fret = e.target.closest('.note-fret');
         if (fret) {
-            const note = fret.dataset.note;
+            const note = fret.dataset.fullNote || fret.dataset.note;
             const fretNum = fret.dataset.fret;
             console.log(`Clicked: ${note} (fret ${fretNum})`);
         }

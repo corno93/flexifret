@@ -5,6 +5,7 @@
 import { GuitarString } from './string.js';
 import { getNotesInScale, isNoteInScale, isRootNote } from './noteUtils.js';
 import { getDefaultTuning } from '../data/tunings.js';
+import { ALL_NOTES } from '../data/notes.js';
 
 // Fret marker positions
 const SINGLE_FRET_MARKS = [3, 5, 7, 9, 15, 17, 19, 21];
@@ -22,6 +23,8 @@ export class Fretboard {
         this.fretCount = 12;
         this.currentScale = null;
         this.currentKey = null;
+        // Stack to track removed notes for restoration
+        this.removedNotes = [];
     }
 
     /**
@@ -92,10 +95,12 @@ export class Fretboard {
 
     /**
      * Set the tuning and re-render
+     * Clears the removed notes stack since we're changing to a new tuning
      * @param {Object} tuning - Tuning object with notes array
      */
     setTuning(tuning) {
         this.tuning = tuning;
+        this.removedNotes = []; // Clear stack when tuning changes
         this.render();
     }
 
@@ -110,16 +115,31 @@ export class Fretboard {
 
     /**
      * Add a string to the fretboard
-     * @param {string} note - Open note for the new string (defaults to low B)
+     * First tries to restore a previously removed note, otherwise calculates
+     * a new note by going down a perfect fourth (5 semitones) from the lowest string
      */
-    addString(note = 'B1') {
-        const newNotes = [note, ...this.tuning.notes];
+    addString() {
+        let newNote;
+
+        // First, try to restore a previously removed note
+        if (this.removedNotes.length > 0) {
+            newNote = this.removedNotes.pop();
+        } else {
+            // Calculate new note by going down 5 semitones (perfect fourth)
+            const lowestNote = this.tuning.notes[0];
+            const lowestIndex = ALL_NOTES.indexOf(lowestNote);
+            const newIndex = Math.max(0, lowestIndex - 5);
+            newNote = ALL_NOTES[newIndex];
+        }
+
+        const newNotes = [newNote, ...this.tuning.notes];
         this.tuning = { ...this.tuning, notes: newNotes };
         this.render();
     }
 
     /**
      * Remove a string from the fretboard
+     * Stores the removed note so it can be restored when adding strings back
      * @param {number} index - Index of string to remove (0 = lowest)
      */
     removeString(index = 0) {
@@ -127,6 +147,10 @@ export class Fretboard {
             console.warn('Cannot remove the last string');
             return;
         }
+        // Store the removed note for potential restoration
+        const removedNote = this.tuning.notes[index];
+        this.removedNotes.push(removedNote);
+
         const newNotes = this.tuning.notes.filter((_, i) => i !== index);
         this.tuning = { ...this.tuning, notes: newNotes };
         this.render();

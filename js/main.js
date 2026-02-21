@@ -33,6 +33,16 @@ function init() {
     populateKeys(elements.keySelector);
     populateFretCounts(elements.fretCountSelector, 5, 24, 12);
 
+    // Set default key to A
+    elements.keySelector.value = 'A';
+
+    // Set default scale to Minor Pentatonic and get its pattern
+    const minorPentatonicOption = Array.from(elements.scaleSelector.options)
+        .find(opt => opt.textContent === 'Minor Pentatonic');
+    if (minorPentatonicOption) {
+        elements.scaleSelector.value = minorPentatonicOption.value;
+    }
+
     // Set up event handlers
     setupEventHandlers(fretboard, {
         tuningSelector: elements.tuningSelector,
@@ -47,6 +57,11 @@ function init() {
 
     // Initialize the fretboard
     fretboard.init();
+
+    // Apply default scale highlighting (A Minor Pentatonic)
+    if (elements.scaleSelector.value && elements.keySelector.value) {
+        fretboard.highlightScale(elements.scaleSelector.value, elements.keySelector.value);
+    }
 
     // Expose for debugging
     window.fretboard = fretboard;
