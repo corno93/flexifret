@@ -1,0 +1,262 @@
+/**
+ * FlexiFret Styles
+ */
+
+:root {
+    /* Colors */
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-fretboard: #2d2d44;
+    --text-primary: #eaeaea;
+    --text-secondary: #a0a0a0;
+    --accent-primary: #7b2cbf;
+    --accent-secondary: #9d4edd;
+    --root-note: #e63946;
+    --scale-note: #7b2cbf;
+    --fret-line: #444;
+    --string-color: #c9b370;
+
+    /* Layout */
+    --number-of-strings: 6;
+    --number-of-frets: 13;
+    --fret-width: 60px;
+    --string-height: 40px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* App Layout */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--accent-secondary);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.control-group label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.control-group select {
+    padding: 8px 12px;
+    font-size: 1rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--fret-line);
+    border-radius: 5px;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.control-group select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.control-buttons .button-pair {
+    display: flex;
+    gap: 5px;
+}
+
+.control-buttons button {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--fret-line);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.control-buttons button:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.control-buttons button:active {
+    transform: scale(0.95);
+}
+
+/* Fretboard Container */
+.fretboard-container {
+    overflow-x: auto;
+    padding: 20px 0;
+}
+
+/* Fretboard */
+.fretboard {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-fretboard);
+    border-radius: 10px;
+    padding: 20px;
+    min-width: fit-content;
+}
+
+/* String */
+.string {
+    display: flex;
+    position: relative;
+    height: var(--string-height);
+    align-items: center;
+}
+
+.string::before {
+    content: '';
+    position: absolute;
+    left: var(--fret-width);
+    right: 10px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--string-color), #8b7355);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+/* Note Fret */
+.note-fret {
+    width: var(--fret-width);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-right: 2px solid var(--fret-line);
+    cursor: pointer;
+    z-index: 2;
+}
+
+.note-fret:first-child {
+    border-right: 4px solid #888;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Note Name Display */
+.note-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: transparent;
+    color: transparent;
+    transition: all 0.15s ease;
+    z-index: 3;
+}
+
+/* Show note on hover */
+.note-fret.hovered .note-name,
+.note-fret:hover .note-name {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+/* Scale highlighting */
+.note-fret.in-scale .note-name {
+    background: var(--scale-note);
+    color: white;
+}
+
+.note-fret.root-note .note-name {
+    background: var(--root-note);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Fret markers */
+.note-fret.single-fretmark::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.note-fret.double-fretmark::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    opacity: 0.5;
+    box-shadow: 0 -50px 0 var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    :root {
+        --fret-width: 45px;
+        --string-height: 35px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-group select {
+        width: 100%;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexiFret - Interactive Fretboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>FlexiFret</h1>
+            <p class="subtitle">Interactive Fretboard</p>
+        </header>
+
+        <main class="main-content">
+            <section class="controls">
+                <div class="control-group">
+                    <label for="tuning-selector">Tuning</label>
+                    <select id="tuning-selector"></select>
+                </div>
+
+                <div class="control-group">
+                    <label for="scale-selector">Scale</label>
+                    <select id="scale-selector"></select>
+                </div>
+
+                <div class="control-group">
+                    <label for="key-selector">Key</label>
+                    <select id="key-selector"></select>
+                </div>
+
+                <div class="control-group">
+                    <label for="fret-count-selector">Frets</label>
+                    <select id="fret-count-selector"></select>
+                </div>
+
+                <div class="control-group control-buttons">
+                    <label>Strings</label>
+                    <div class="button-pair">
+                        <button id="remove-string-btn" type="button" aria-label="Remove string">−</button>
+                        <button id="add-string-btn" type="button" aria-label="Add string">+</button>
+                    </div>
+                </div>
+
+                <div class="control-group control-buttons">
+                    <label>Frets</label>
+                    <div class="button-pair">
+                        <button id="remove-fret-btn" type="button" aria-label="Remove fret">−</button>
+                        <button id="add-fret-btn" type="button" aria-label="Add fret">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="fretboard-container">
+                <div class="fretboard"></div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
