@@ -10,7 +10,7 @@ import { getTuningByName } from '../data/tunings.js';
  * @param {Object} selectors - Object containing DOM selector references
  */
 export function setupEventHandlers(fretboard, selectors) {
-    const { tuningSelector, scaleSelector, keySelector, fretCountSelector } = selectors;
+    const { tuningSelector, scaleSelector, keySelector } = selectors;
 
     // Tuning change handler
     if (tuningSelector) {
@@ -40,13 +40,6 @@ export function setupEventHandlers(fretboard, selectors) {
             if (scaleSelector && scaleSelector.value) {
                 fretboard.highlightScale(scaleSelector.value, e.target.value);
             }
-        });
-    }
-
-    // Fret count change handler
-    if (fretCountSelector) {
-        fretCountSelector.addEventListener('change', (e) => {
-            fretboard.setFretCount(parseInt(e.target.value, 10));
         });
     }
 

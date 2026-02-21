@@ -141,7 +141,7 @@ body {
 /* Fretboard Container */
 .fretboard-container {
     overflow-x: auto;
-    padding: 20px 0;
+    padding: 20px 0 40px 0; /* Extra bottom padding for fret numbers */
 }
 
 /* Fretboard - fretflex style */
@@ -258,6 +258,18 @@ body {
 .double-fretmark::after {
     transform: translate(-140%, -50%);
     top: calc(var(--fretboard-height) * 0.75 * 1px);
+}
+
+/* Fret numbers */
+.fret-number {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    z-index: 10;
 }
 
 /* Responsive */

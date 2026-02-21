@@ -7,9 +7,14 @@ import { getNotesInScale, isNoteInScale, isRootNote } from './noteUtils.js';
 import { getDefaultTuning } from '../data/tunings.js';
 import { ALL_NOTES } from '../data/notes.js';
 
-// Fret marker positions
-const SINGLE_FRET_MARKS = [3, 5, 7, 9, 15, 17, 19, 21];
-const DOUBLE_FRET_MARKS = [12, 24];
+// Base fret marker pattern (repeats every 24 frets)
+// Single dots: 3, 5, 7, 9, 15, 17, 19, 21
+// Double dots: 12, 24
+const BASE_SINGLE_MARKS = [3, 5, 7, 9, 15, 17, 19, 21];
+const BASE_DOUBLE_MARKS = [12, 24];
+// All numbered fret positions in the base pattern
+const BASE_NUMBERED_FRETS = [3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+const PATTERN_LENGTH = 24;
 
 export class Fretboard {
     /**
@@ -72,31 +77,52 @@ export class Fretboard {
     }
 
     /**
-     * Add fret marker indicators
+     * Check if a fret number should have a marker (accounting for pattern repeat)
+     * @param {number} fretNum - The fret number to check
+     * @param {number[]} basePattern - The base pattern array
+     * @returns {boolean}
+     */
+    _isInPattern(fretNum, basePattern) {
+        if (fretNum <= PATTERN_LENGTH) {
+            return basePattern.includes(fretNum);
+        }
+        // For frets beyond 24, check if it matches the repeating pattern
+        const offset = Math.floor((fretNum - 1) / PATTERN_LENGTH) * PATTERN_LENGTH;
+        const positionInPattern = fretNum - offset;
+        return basePattern.includes(positionInPattern);
+    }
+
+    /**
+     * Add fret marker indicators and fret numbers
      */
     _addFretMarkers() {
-        // Add markers to the first string's frets for reference
+        // Add markers to the last string's frets (bottom of fretboard visually)
         if (this.strings.length === 0) return;
 
-        const firstString = this.strings[0];
+        const lastString = this.strings[this.strings.length - 1];
 
-        SINGLE_FRET_MARKS.forEach(fretNum => {
-            if (fretNum <= this.fretCount) {
-                const fret = firstString.frets[fretNum];
-                if (fret) {
-                    fret.classList.add('single-fretmark');
-                }
-            }
-        });
+        for (let fretNum = 1; fretNum <= this.fretCount; fretNum++) {
+            const fret = lastString.frets[fretNum];
+            if (!fret) continue;
 
-        DOUBLE_FRET_MARKS.forEach(fretNum => {
-            if (fretNum <= this.fretCount) {
-                const fret = firstString.frets[fretNum];
-                if (fret) {
-                    fret.classList.add('double-fretmark');
-                }
+            // Check for single fret marks
+            if (this._isInPattern(fretNum, BASE_SINGLE_MARKS)) {
+                fret.classList.add('single-fretmark');
             }
-        });
+
+            // Check for double fret marks
+            if (this._isInPattern(fretNum, BASE_DOUBLE_MARKS)) {
+                fret.classList.add('double-fretmark');
+            }
+
+            // Add fret number for numbered positions
+            if (this._isInPattern(fretNum, BASE_NUMBERED_FRETS)) {
+                const fretNumber = document.createElement('span');
+                fretNumber.classList.add('fret-number');
+                fretNumber.textContent = fretNum;
+                fret.appendChild(fretNumber);
+            }
+        }
     }
 
     /**
@@ -115,7 +141,8 @@ export class Fretboard {
      * @param {number} count - Number of frets
      */
     setFretCount(count) {
-        this.fretCount = Math.max(1, Math.min(count, 24));
+        // Minimum 1 fret, no maximum (pattern repeats)
+        this.fretCount = Math.max(1, count);
         this.render();
     }
 
