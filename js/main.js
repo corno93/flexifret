@@ -6,6 +6,7 @@
 import { Fretboard } from './core/fretboard.js';
 import { populateTunings, populateScales, populateKeys } from './ui/selectors.js';
 import { setupEventHandlers, setupStringControls, setupFretControls } from './ui/handlers.js';
+import { initTheme, setupThemeToggle } from './ui/theme.js';
 
 // DOM Elements
 const elements = {
@@ -16,13 +17,20 @@ const elements = {
     addStringBtn: document.querySelector('#add-string-btn'),
     removeStringBtn: document.querySelector('#remove-string-btn'),
     addFretBtn: document.querySelector('#add-fret-btn'),
-    removeFretBtn: document.querySelector('#remove-fret-btn')
+    removeFretBtn: document.querySelector('#remove-fret-btn'),
+    themeToggle: document.querySelector('#theme-toggle')
 };
 
 /**
  * Initialize the application
  */
 function init() {
+    // Initialize theme from localStorage or system preference
+    initTheme();
+
+    // Set up theme toggle button
+    setupThemeToggle(elements.themeToggle);
+
     // Create fretboard instance
     const fretboard = new Fretboard(elements.fretboard);
 

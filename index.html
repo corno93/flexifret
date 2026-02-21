@@ -6,7 +6,7 @@
     <title>FlexiFret - Interactive Fretboard</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="dark-mode">
     <div class="app-container">
         <header class="header">
             <h1>FlexiFret</h1>
@@ -45,6 +45,11 @@
                         <button id="add-fret-btn" type="button" aria-label="Add fret">+</button>
                     </div>
                 </div>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
             </section>
 
             <section class="fretboard-container">
