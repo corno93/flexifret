@@ -130,12 +130,27 @@ body.light-mode {
     padding: 0;
 }
 
+html {
+    /* Prevent text size adjustment on orientation change (Android/iOS) */
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Smooth scrolling */
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background: var(--bg-primary);
     color: var(--text-primary);
     min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile browsers */
     transition: background 0.3s ease, color 0.3s ease;
+    /* Prevent pull-to-refresh on Android Chrome */
+    overscroll-behavior-y: contain;
+    /* Safe area padding for notched devices */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
 }
 
 /* App Layout */
@@ -143,6 +158,9 @@ body {
     max-width: 1600px;
     margin: 0 auto;
     padding: 30px;
+    /* Safe area for notched devices (iPhone X+, Android with notches) */
+    padding-top: max(30px, env(safe-area-inset-top));
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
 }
 
 .header {
@@ -177,7 +195,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: flex-end;
     margin-bottom: 30px;
     padding: 25px 30px;
@@ -195,6 +213,9 @@ body {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    flex: 1 1 auto;
+    min-width: 120px;
+    max-width: 200px;
 }
 
 .control-group label {
@@ -227,6 +248,12 @@ body {
     outline: none;
     border-color: var(--scale-note);
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+.control-group.control-buttons {
+    min-width: auto;
+    max-width: none;
+    flex: 0 0 auto;
 }
 
 .control-buttons .button-pair {
@@ -272,7 +299,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
+    flex: 0 0 auto; /* Don't grow or shrink */
+    min-width: auto;
+    max-width: none;
 }
 
 .theme-toggle:hover {
@@ -308,6 +337,26 @@ body.light-mode .theme-toggle .icon-sun {
     overflow-y: visible;
     padding: 30px 0 50px 0;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-subtle) transparent;
+}
+
+.fretboard-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.fretboard-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fretboard-container::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 4px;
+}
+
+.fretboard-container::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
 }
 
 .fretboard {
@@ -557,54 +606,118 @@ body.light-mode .theme-toggle .icon-sun {
 /* ========================================
    RESPONSIVE
    ======================================== */
+
+/* Tablet and below */
 @media (max-width: 768px) {
     .app-container {
         padding: 15px;
     }
 
-    .header h1 {
-        font-size: 1.5rem;
-        letter-spacing: 0.2em;
+    .header {
+        margin-bottom: 20px;
     }
 
+    .header h1 {
+        font-size: 1.5rem;
+        letter-spacing: 0.15em;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    /* Controls - Stack vertically */
     .controls {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        gap: 15px;
         padding: 20px;
+        padding-top: 50px; /* Make room for theme toggle */
     }
 
     .theme-toggle {
         position: absolute;
-        top: 15px;
-        right: 15px;
+        top: 12px;
+        right: 12px;
         margin-left: 0;
+        width: 44px;
+        height: 44px;
     }
 
+    .control-group {
+        gap: 6px;
+    }
+
+    .control-group label {
+        font-size: 0.65rem;
+    }
+
+    /* Touch-friendly select - minimum 44px height */
     .control-group select {
         width: 100%;
+        min-height: 44px;
+        padding: 12px 14px;
+        font-size: 16px; /* Prevents iOS zoom on focus */
     }
 
+    /* Touch-friendly buttons - minimum 44px */
+    .control-buttons .button-pair {
+        gap: 8px;
+    }
+
+    .control-buttons button {
+        width: 44px;
+        height: 44px;
+        font-size: 1.4rem;
+    }
+
+    /* Legend */
     .fretboard-legend {
-        flex-direction: column;
-        gap: 12px;
-        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 25px;
         padding: 15px 20px;
     }
 
+    .legend-item {
+        gap: 8px;
+    }
+
+    .legend-dot {
+        width: 14px;
+        height: 14px;
+    }
+
+    .legend-label {
+        font-size: 0.7rem;
+    }
+
+    /* Fretboard adjustments */
+    .fretboard-container {
+        padding: 20px 0 40px 0;
+        margin: 0 -15px; /* Full width on mobile */
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .fretboard {
+        border-radius: 6px;
+    }
+
     .note-fret {
-        min-width: 45px;
+        min-width: 48px;
     }
 
     .note-fret:first-child {
-        min-width: 60px;
+        min-width: 65px;
     }
 
     .note-fret::before {
-        width: 26px;
-        height: 26px;
-        line-height: 26px;
-        font-size: 0.6rem;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        font-size: 0.65rem;
     }
 
     .fret-marker {
@@ -619,5 +732,185 @@ body.light-mode .theme-toggle .icon-sun {
 
     :root {
         --string-height: 5;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 10px;
+    }
+
+    .header {
+        margin-bottom: 15px;
+    }
+
+    .header h1 {
+        font-size: 1.3rem;
+        letter-spacing: 0.1em;
+    }
+
+    .subtitle {
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+    }
+
+    .controls {
+        padding: 15px;
+        padding-top: 50px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    .fretboard-container {
+        margin: 0 -10px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .note-fret {
+        min-width: 42px;
+    }
+
+    .note-fret:first-child {
+        min-width: 55px;
+    }
+
+    .note-fret::before {
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        font-size: 0.55rem;
+    }
+
+    .fretboard-legend {
+        padding: 12px 15px;
+        gap: 10px 20px;
+    }
+
+    :root {
+        --string-height: 4;
+    }
+}
+
+/* Landscape mobile - optimize for horizontal space */
+@media (max-height: 500px) and (orientation: landscape) {
+    .header {
+        margin-bottom: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .subtitle {
+        display: none;
+    }
+
+    .controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 15px;
+        gap: 10px;
+    }
+
+    .theme-toggle {
+        position: static;
+        margin-left: 0;
+    }
+
+    .control-group select {
+        min-width: 140px;
+        min-height: 38px;
+        padding: 8px 10px;
+    }
+
+    .control-buttons button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .fretboard-container {
+        padding: 15px 0 35px 0;
+    }
+
+    .fretboard-legend {
+        padding: 10px 15px;
+        margin-top: 15px;
+    }
+}
+
+/* Touch device optimizations (iOS & Android) */
+@media (hover: none) and (pointer: coarse) {
+    /* Disable hover animations on touch devices */
+    .note-fret:hover::before {
+        animation: none;
+    }
+
+    /* Make tap targets more prominent */
+    .note-fret::before {
+        transition: transform 0.1s ease, background 0.1s ease;
+    }
+
+    /* Active state for touch feedback */
+    .note-fret:active::before {
+        transform: scale(1.15);
+    }
+
+    .note-fret.root-note:active::before {
+        transform: scale(1.25);
+    }
+
+    .control-buttons button:active {
+        transform: scale(0.92);
+    }
+
+    /* Larger touch targets for +/- buttons */
+    .control-buttons button {
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    /* Prevent tap highlight on Android */
+    .note-fret,
+    .control-buttons button,
+    .theme-toggle,
+    select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Prevent text selection on interactive elements */
+    .fretboard,
+    .controls,
+    .control-buttons button,
+    .theme-toggle {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    /* Improve touch scrolling on fretboard */
+    .fretboard-container {
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x proximity;
+    }
+
+    /* Android-specific: Prevent context menu on long press */
+    .note-fret {
+        -webkit-touch-callout: none;
+    }
+}
+
+/* Android Chrome - hide scrollbar while keeping functionality */
+@supports (-webkit-touch-callout: none) or (not (-webkit-overflow-scrolling: touch)) {
+    .fretboard-container::-webkit-scrollbar {
+        height: 4px;
+    }
+}
+
+/* High DPI / Retina adjustments */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .string::before {
+        height: calc(var(--string-height) * 0.8px);
     }
 }
