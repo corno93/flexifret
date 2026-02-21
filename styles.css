@@ -44,8 +44,8 @@ body.dark-mode {
     --string-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 
     /* Fret Markers */
-    --marker-bg: rgba(255, 255, 255, 0.08);
-    --marker-glow: rgba(255, 255, 255, 0.05);
+    --marker-bg: rgba(255, 255, 255, 0.5);
+    --marker-glow: rgba(255, 255, 255, 0.2);
 
     /* Title gradient */
     --title-gradient: linear-gradient(135deg, #fff 0%, #a855f7 50%, #ff2d92 100%);
@@ -96,8 +96,8 @@ body.light-mode {
     --string-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 
     /* Fret Markers */
-    --marker-bg: rgba(0, 0, 0, 0.12);
-    --marker-glow: rgba(0, 0, 0, 0.05);
+    --marker-bg: rgba(0, 0, 0, 0.5);
+    --marker-glow: rgba(0, 0, 0, 0.2);
 
     /* Title gradient */
     --title-gradient: linear-gradient(135deg, #1a1a1a 0%, #7C3AED 50%, #FF6B6B 100%);
