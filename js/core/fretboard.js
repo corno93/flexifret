@@ -70,9 +70,33 @@ export class Fretboard {
         // Add fret markers
         this._addFretMarkers();
 
+        // Update string and fret count displays
+        this._updateStringCountDisplay();
+        this._updateFretCountDisplay();
+
         // Re-apply scale highlighting if active
         if (this.currentScale && this.currentKey) {
             this.highlightScale(this.currentScale, this.currentKey);
+        }
+    }
+
+    /**
+     * Update the string count display in the UI
+     */
+    _updateStringCountDisplay() {
+        const stringCountEl = document.getElementById('string-count');
+        if (stringCountEl) {
+            stringCountEl.textContent = this.tuning.notes.length;
+        }
+    }
+
+    /**
+     * Update the fret count display in the UI
+     */
+    _updateFretCountDisplay() {
+        const fretCountEl = document.getElementById('fret-count');
+        if (fretCountEl) {
+            fretCountEl.textContent = this.fretCount;
         }
     }
 
